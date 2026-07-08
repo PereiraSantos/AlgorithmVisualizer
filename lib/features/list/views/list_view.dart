@@ -1,5 +1,6 @@
 import 'package:algorithm_visualizer/features/list/view_models/list_view_model.dart';
 import 'package:algorithm_visualizer/features/list/widgets/card_widget.dart';
+import 'package:algorithm_visualizer/features/list/widgets/type_text.dart';
 import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 
@@ -26,32 +27,28 @@ class ListView extends StatelessWidget {
                   child: Column(
                     spacing: 10,
                     children: [
+                      TypeText(list: listViewModel.list),
                       Form(
                         key: listViewModel.formKey,
                         child: TextFormField(
                           controller: listViewModel.valueController,
                           decoration: InputDecoration(
-                            // Borda padrão quando o campo não está focado e não tem erro
                             enabledBorder: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(12.0),
                               borderSide: const BorderSide(color: Colors.grey, width: 1.5),
                             ),
-                            // Borda quando o campo recebe o foco do usuário
                             focusedBorder: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(12.0),
                               borderSide: const BorderSide(color: Colors.grey, width: 2.0),
                             ),
-                            // Borda quando ocorre um erro de validação
                             errorBorder: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(12.0),
                               borderSide: const BorderSide(color: Colors.red, width: 1.5),
                             ),
-                            // Borda quando o campo está focado E apresenta erro
                             focusedErrorBorder: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(12.0),
                               borderSide: const BorderSide(color: Colors.redAccent, width: 2.0),
                             ),
-                            // Borda quando o campo está desativado (enabled: false)
                             disabledBorder: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(12.0),
                               borderSide: const BorderSide(color: Colors.black12, width: 1.0),

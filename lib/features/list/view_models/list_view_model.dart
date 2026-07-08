@@ -5,6 +5,7 @@ class ListViewModel extends ChangeNotifier {
   final TextEditingController valueController = TextEditingController();
   final formKey = GlobalKey<FormState>();
   final ListModel listModel = ListModel();
+  final List<String> list = ['Número', 'Texto', 'Tudo'];
 
   String? _errorMessage;
   String? get errorMessage => _errorMessage;
